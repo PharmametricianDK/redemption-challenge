@@ -24,7 +24,7 @@ for p in players:
         for ticker,amount in p['holdings']:
             h=prices(ticker); start=pd.Timestamp(START)
             if start not in h.index: raise ValueError(f'Mangler startkurs: {ticker}')
-            currency='DKK' if ticker.endswith('.CO') else 'EUR' if ticker.endswith(('.DE','.AS','.PA','.MI')) else 'USD' if '.' not in ticker else None
+            currency='DKK' if ticker.endswith('.CO') else 'EUR' if ticker.endswith(('.DE','.AS','.PA','.MI')) else 'USD' if ticker == 'J36.SI' or '.' not in ticker else 'AUD' if ticker.endswith('.AX') else 'JPY' if ticker.endswith('.T') else 'HKD' if ticker.endswith('.HK') else 'SGD' if ticker.endswith('.SI') else None
             if currency is None: raise ValueError(f'Ukendt valuta: {ticker}')
             fx=pd.Series(1.,index=h.index) if currency=='DKK' else prices(currency+'DKK=X')['Close'].reindex(h.index,method='ffill')
             if fx.isna().any(): raise ValueError(f'Mangler valutakurs: {ticker}')
@@ -38,4 +38,4 @@ if results:
     for name,table in details.items():
         with st.expander(name,expanded=True): st.dataframe(table,hide_index=True,use_container_width=True)
 else: st.info('Ingen komplette kursserier endnu. Prøv igen senere.')
-st.caption('Brøkaktier, brutto udbytte uden geninvestering, ingen skat eller kurtage. Udbytte omregnes ved værdiansættelse. Valuta for øvrige børser skal tilføjes i koden.')
+st.caption('Brøkaktier, brutto udbytte uden geninvestering, ingen skat eller kurtage. Udbytte omregnes ved værdiansættelse. Jardine Matheson handles i USD i Singapore.')
