@@ -152,7 +152,8 @@ if results:
         with st.expander(name,expanded=True):
             st.dataframe(table,hide_index=True,use_container_width=True)
 else:
-    # Hvis ingen porteføljer kunne beregnes, vis en informationsbesked. st.info('Ingen komplette kursserier endnu. Prøv igen senere.')
+    # Hvis ingen porteføljer kunne beregnes, vis en informationsbesked.
+    st.info('Ingen komplette kursserier endnu. Prøv igen senere.')
 
 # =============================================================================
 # 7. METODENOTE
